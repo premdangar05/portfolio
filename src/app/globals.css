@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─── */
+@theme inline {
+  --color-bg: #0A0A0A;
+  --color-bg-elevated: #111111;
+  --color-bg-card: #141414;
+  --color-border: rgba(255, 255, 255, 0.06);
+  --color-border-hover: rgba(255, 255, 255, 0.12);
+  --color-text-primary: #F5F5F0;
+  --color-text-secondary: #999999;
+  --color-text-muted: #555555;
+  --color-white: #FFFFFF;
+  --color-accent: #E0E0E0;
+
+  --font-serif: var(--font-instrument-serif), "Georgia", serif;
+  --font-sans: var(--font-inter), "Helvetica Neue", sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ─── Base ─── */
+:root {
+  --background: #0A0A0A;
+  --foreground: #F5F5F0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Offset anchor scroll for the fixed navbar (80px height) */
+  scroll-padding-top: 80px;
+  /* Improve text rendering globally */
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* OpenType feature: lining figures and kerning */
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Base reading measure — prevents excessively long line lengths */
+  font-size: 1rem;
+  line-height: 1.6;
+  word-spacing: 0.01em;
+}
+
+/* ─── Scroll margin for anchored sections ─── */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* ─── Global heading typography ─── */
+h1, h2, h3, h4, h5, h6 {
+  /* Balance heading line breaks — prevents single-word orphan lines */
+  text-wrap: balance;
+  /* Consistent kerning on display headings */
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* ─── Paragraph typography ─── */
+p {
+  /* "Pretty" wrapping avoids orphans and widows in paragraphs */
+  text-wrap: pretty;
+  /* Prevent hyphenation breaking editorial feel */
+  hyphens: none;
+  /* Proportional oldstyle figures for body text */
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* ─── Serif headings — prevent clipping on large display text ─── */
+.font-serif {
+  /* Ensure ascenders and descenders on italic serifs are never clipped */
+  overflow: visible;
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #222 #0A0A0A;
+}
+
+/* ─── Accessible focus ring ─── */
+/* Visible for keyboard, hidden for mouse (uses :focus-visible) */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ─── Glass Navigation ─── */
+.glass-nav {
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ─── Text Clip Reveal ─── */
+.text-reveal-clip {
+  clip-path: inset(0 0 100% 0);
+}
+
+.text-reveal-clip.revealed {
+  clip-path: inset(0 0 0% 0);
+}
+
+/* ─── Subtle glow for hover states ─── */
+.subtle-glow {
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.03);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .subtle-glow:hover {
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* ─── Link underline animation ─── */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--foreground);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* ─── Image placeholder styling ─── */
+.img-placeholder {
+  background: linear-gradient(135deg, #111 0%, #1a1a1a 50%, #111 100%);
+  background-size: 200% 200%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ─── Form input focus ─── */
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.2);
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Hide cursor on touch devices ─── */
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* ─── Film Grain ─── */
+.film-grain {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200%;
+  background: transparent url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+  opacity: 0.15;
+  animation: noise 0.2s infinite;
+  pointer-events: none;
+  z-index: 10;
+  mix-blend-mode: overlay;
+}
+
+/* Fixed: added 100% frame to prevent visual snap */
+@keyframes noise {
+  0%   { transform: translate(0, 0) }
+  10%  { transform: translate(-5%, -5%) }
+  20%  { transform: translate(-10%, 5%) }
+  30%  { transform: translate(5%, -10%) }
+  40%  { transform: translate(-5%, 15%) }
+  50%  { transform: translate(-10%, 5%) }
+  60%  { transform: translate(15%, 0) }
+  70%  { transform: translate(0, 15%) }
+  80%  { transform: translate(3%, 35%) }
+  90%  { transform: translate(-10%, 10%) }
+  100% { transform: translate(0, 0) }
+}
