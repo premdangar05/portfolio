@@ -54,9 +54,9 @@ export const projects: Project[] = [
     description:
       "A surreal exploration of the subconscious through volumetric light and deep color grading.",
     overview:
-      "The Dream is a cinematic short film that explores the landscape of the subconscious mind. Through carefully crafted visual effects, volumetric lighting, and a deeply considered color palette, the film invites viewers into a world between waking and sleep — where memory, emotion, and imagination converge into a single visual language.",
+      "The Dream is a cinematic short film that explores the landscape of the subconscious mind. Through carefully crafted visual effects, volumetric lighting, and a deeply considered color palette, the film invites viewers into a world between waking and sleep where memory, emotion, and imagination converge into a single visual language.",
     process:
-      "The creative process began with extensive storyboarding and mood boarding, drawing inspiration from the works of Tarkovsky and Terrence Malick. Every frame was designed to feel like a painting — compositionally balanced yet emotionally charged. The VFX pipeline involved multi-pass rendering in Blender, compositing in After Effects, and final grading in DaVinci Resolve to achieve the dreamlike quality that defines the piece.",
+      "The creative process began with extensive storyboarding and mood boarding, drawing inspiration from the works of Tarkovsky and Terrence Malick. Every frame was designed to feel like a painting compositionally balanced yet emotionally charged. The VFX pipeline involved multi-pass rendering in Blender, compositing in After Effects, and final grading in DaVinci Resolve to achieve the dreamlike quality that defines the piece.",
     software: ["After Effects", "Blender", "Premiere Pro", "DaVinci Resolve"],
     year: "2025",
     role: "Director / VFX Artist / Editor",
@@ -75,11 +75,11 @@ export const projects: Project[] = [
     title: "TheEditedDream",
     category: "Short Film",
     description:
-      "A short film crafted through cinematic editing — where every cut, transition, and rhythm tells the story.",
+      "A short film crafted through cinematic editing where every cut, transition, and rhythm tells the story.",
     overview:
       "TheEditedDream is a short film that explores the power of editing as a storytelling tool. It is a meditation on how images placed in sequence can evoke emotion, build tension, and create meaning beyond what any single frame could convey. Each transition is intentional, each cut a breath in the visual language of cinema.",
     process:
-      "The film was constructed through an edit-first approach — beginning with the assembly of raw footage and sound, and allowing the story to emerge from the material itself. Rhythm was treated as a character: the pacing of cuts dictated the emotional arc, while color grading and sound design worked in harmony to create a unified cinematic experience.",
+      "The film was constructed through an edit-first approach beginning with the assembly of raw footage and sound, and allowing the story to emerge from the material itself. Rhythm was treated as a character: the pacing of cuts dictated the emotional arc, while color grading and sound design worked in harmony to create a unified cinematic experience.",
     software: ["Premiere Pro", "After Effects", "Photoshop"],
     year: "2025",
     role: "Director / Editor",
@@ -97,11 +97,11 @@ export const projects: Project[] = [
     title: "Edits",
     category: "Fast-Cut Editing",
     description:
-      "High-energy fast-cut edits — where rhythm, timing, and motion become the language.",
+      "High-energy fast-cut edits where rhythm, timing, and motion become the language.",
     overview:
-      "A collection of fast-cut video edits that push the boundaries of rhythm and visual storytelling. Every frame is placed with intention — the cut is the beat, the transition is the breath. These edits explore the language of speed, music synchronization, and visceral visual impact.",
+      "A collection of fast-cut video edits that push the boundaries of rhythm and visual storytelling. Every frame is placed with intention the cut is the beat, the transition is the breath. These edits explore the language of speed, music synchronization, and visceral visual impact.",
     process:
-      "Each edit begins with a deep listen — understanding the music before a single clip is placed. The workflow is built around instinct and precision: building tension through tight cuts, releasing it through wide moments, and letting the sound dictate the pace of every sequence.",
+      "Each edit begins with a deep listen understanding the music before a single clip is placed. The workflow is built around instinct and precision: building tension through tight cuts, releasing it through wide moments, and letting the sound dictate the pace of every sequence.",
     software: ["Premiere Pro", "After Effects"],
     year: "2025",
     role: "Video Editor",

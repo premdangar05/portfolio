@@ -47,6 +47,7 @@ const Behance = (props: React.SVGProps<SVGSVGElement>) => (
 /* ─── HERO ─── */
 function HeroSection() {
   const { scrollY } = useScroll();
+  const [videoReady, setVideoReady] = useState(false);
 
   const premX = useTransform(scrollY, [0, 500], ["0%", "-25%"]);
   const dangarX = useTransform(scrollY, [0, 500], ["0%", "25%"]);
@@ -66,11 +67,11 @@ function HeroSection() {
           loop
           muted
           playsInline
-          preload="metadata"
-          poster="/showreel-thumbnail.png"
-          className="absolute inset-0 w-full h-full object-cover opacity-40"
+          preload="auto"
+          onCanPlay={() => setVideoReady(true)}
+          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700"
+          style={{ opacity: videoReady ? 0.4 : 0, willChange: "auto" }}
           aria-hidden="true"
-          style={{ willChange: "auto" }}
         >
           <source src="/IMG_8259.mp4" type="video/mp4" />
         </video>
@@ -359,7 +360,7 @@ function AboutSection() {
               Marvel films were my introduction to filmmaking, but creativity is what made me stay. What began as curiosity about how impossible worlds were created has grown into a passion for editing, cinematography, VFX, and visual storytelling.
             </p>
             <p className="text-text-secondary font-sans font-light text-base md:text-[1.0625rem] leading-[1.85] mb-10">
-              Whether I&apos;m cutting a documentary, crafting a music video, or building cinematic visuals, my goal is always the same: the audience should feel exactly what I felt while creating it. Every edit, transition, and visual choice exists to serve the story — not distract from it.
+              Whether I&apos;m cutting a documentary, crafting a music video, or building cinematic visuals, my goal is always the same: the audience should feel exactly what I felt while creating it. Every edit, transition, and visual choice exists to serve the story not distract from it.
             </p>
             <p className="text-text-secondary font-sans font-light text-base md:text-[1.0625rem] leading-[1.85]">
               I&apos;m currently building my skills across filmmaking and visual effects, with the ambition of creating work for feature films, game cinematics, documentaries, and music videos. One day, I hope to either build my own creative studio or contribute to world-class productions at studios like Marvel or Sony.
